@@ -1,0 +1,95 @@
+﻿@model List<Car>
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int count = 0;
+}
+
+<h1>Detaylar</h1>
+
+<table class="table table-sm table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Plaka</th>
+            <th>Aktif Çalışma Süresi</th>
+            <th>Bakım Süresi</th>
+            <th>Boşta Bekleme Süresi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            count++;
+            <tr>
+                <td>@count</td>
+                <td>@car.Name</td>
+                <td>@car.Plate</td>
+                <td>@car.ActiveHours</td>
+                <td>@car.MaintenanceHours</td>
+                <td>@car.IdleHours</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h2>Aktif Çalışma Süresi (%)</h2>
+<canvas id="activeHoursChart"></canvas>
+
+<h2>Boşta Bekleme Süresi (%)</h2>
+<canvas id="idleHoursChart"></canvas>
+
+@section Scripts {
+    <script>
+        const WEEK_HOURS = 168;
+
+        const carNames = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(c => c.Name)));
+        const activeHoursRaw = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(c => c.ActiveHours ?? 0)));
+        const idleHoursRaw = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(c => c.IdleHours ?? 0)));
+
+        const activeHoursPercent = activeHoursRaw.map(h => ((h / WEEK_HOURS) * 100).toFixed(2));
+        const idleHoursPercent = idleHoursRaw.map(h => ((h / WEEK_HOURS) * 100).toFixed(2));
+
+        new Chart(document.getElementById("activeHoursChart"), {
+            type: 'bar',
+            data: {
+                labels: carNames,
+                datasets: [{
+                    label: 'Aktif Çalışma Süresi (%)',
+                    data: activeHoursPercent,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("idleHoursChart"), {
+            type: 'bar',
+            data: {
+                labels: carNames,
+                datasets: [{
+                    label: 'Boşta Bekleme Süresi (%)',
+                    data: idleHoursPercent,
+                    backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,31 @@
+﻿@model List<Car>
+@{
+    ViewData["Title"] = "Home Page";
+    int count = 0;
+}
+<h2>Mevcut Arabalar</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad</th>
+            <th>Plaka</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            count++;
+            <tr>
+                <td>@count</td>
+                <td>@car.Name</td>
+                <td>@car.Plate</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-controller="Car" asp-action="Update" asp-route-id="@car.Id">Düzenle</a>
+                    <a class="btn btn-danger btn-sm" asp-controller="Car" asp-action="Delete" asp-route-id="@car.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

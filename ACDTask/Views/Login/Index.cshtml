@@ -1,0 +1,34 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Login";
+}
+
+<div class="container mt-5" style="max-width:400px;">
+    <h3 class="mb-3">Giriş Yap</h3>
+
+    <form  method="post">
+        <div class="form-group mb-3">
+            <label for="username">Kullanıcı Adı</label>
+            <input type="text" asp-for="Username" class="form-control" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="password">Şifre</label>
+            <input type="password" asp-for="Password" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Giriş</button>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+        }
+    </form>
+</div>
+
+
