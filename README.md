@@ -9,9 +9,10 @@ Bu proje, bir araç kiralama firmasının araçlarının aktif çalışma, bakı
 - ADO.NET
 - Çok Katmanlı Mimari
 - HTML, Bootsrap
+- Chart.js
 
 # Proje Mimarisi 
-Proje, Repository ve Service yapıları kullanılarak oluşturulmuştur. Basitlik ve görevin kapsamı açısından DTO kullanılmamıştır.
+Proje, Repository ve Service yapıları kullanılarak oluşturulmuştur. Basitlik ve görevin kapsamı açısından DTO kullanılmamıştır. Görev tanımının gerektirdiği görselleştirme özelliği için istemci tarafında yaygın olarak kullanılan hafif ve güçlü bir JavaScript kütüphanesi olan Chart.js entegre edilmiştir. Bu sayede, İş Katmanında hesaplanan yüzdelik boşta bekleme ve aktif çalışma süreleri dinamik olarak görselleştirilmiştir.
 
 ## Veri Erişim Katmanı
 ADO.NET Kullanımı:
